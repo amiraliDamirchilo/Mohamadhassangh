@@ -1,0 +1,370 @@
+{% load static portfolio_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site.page_title }}</title>
+{% if site.meta_description %}<meta name="description" content="{{ site.meta_description }}">{% endif %}
+<meta name="theme-color" content="#0a0512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c084fc'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='%230a0512'%3E{{ site.logo_initials }}%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="{{ site.page_title }}">
+<meta property="og:image" content="{% static 'portfolio/img/bgsite.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#home" class="logo" aria-label="Back to top">
+      <span class="logo-icon">{{ site.logo_initials }}</span>
+      <span class="logo-text">{{ site.brand_name }}<span>{{ site.brand_surname }}</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="#home" class="nav-link active" data-target="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-target="about">About</a></li>
+        <li><a href="#services" class="nav-link" data-target="services">Services</a></li>
+        <li><a href="#work" class="nav-link" data-target="work">Work</a></li>
+        {% if testimonials %}<li><a href="#testimonials" class="nav-link" data-target="testimonials">Testimonials</a></li>{% endif %}
+        <li><a href="#contact" class="nav-link" data-target="contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="cta-nav cta-nav--mobile">{{ site.nav_cta_text }}</a>
+    </nav>
+
+    <a href="#contact" class="cta-nav">
+      <span>{{ site.nav_cta_text }}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <picture>
+      {% if site.hero_image_mobile %}
+      <source media="(max-width: 1024px)" srcset="{{ site.hero_image_mobile.url }}">
+      {% else %}
+      <source media="(max-width: 1024px)" srcset="{% static 'portfolio/img/bgsite2.webp' %}" type="image/webp">
+      <source media="(max-width: 1024px)" srcset="{% static 'portfolio/img/bgsite2.png' %}">
+      {% endif %}
+      {% if site.hero_image_desktop %}
+      <img src="{{ site.hero_image_desktop.url }}" alt="Portrait of {{ site.footer_name }} {{ site.footer_surname }}" width="1536" height="1024" fetchpriority="high">
+      {% else %}
+      <source srcset="{% static 'portfolio/img/bgsite.webp' %}" type="image/webp">
+      <img src="{% static 'portfolio/img/bgsite.png' %}" alt="Portrait of {{ site.footer_name }} {{ site.footer_surname }}" width="1536" height="1024" fetchpriority="high">
+      {% endif %}
+    </picture>
+  </div>
+
+  <div class="hero-content">
+    <div class="badge hero-anim" style="--d:.05s">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      {{ site.hero_badge }}
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line"><span class="hero-anim" style="--d:.15s">{{ site.hero_line_1 }}</span></span>
+      <span class="line"><span class="hero-anim" style="--d:.28s">{{ site.hero_line_2 }}</span></span>
+      <span class="line"><span class="hero-anim" style="--d:.41s">{{ site.hero_line_3|accent }}</span></span>
+    </h1>
+
+    <p class="hero-sub hero-anim" style="--d:.55s">{{ site.hero_subtitle|accent }}</p>
+
+    <div class="hero-buttons hero-anim" style="--d:.65s">
+      <a href="#work" class="btn btn-primary">
+        {{ site.hero_primary_button }}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      {% if site.reel_video %}
+      <button type="button" class="btn btn-ghost" data-video-src="{{ site.reel_video.url }}" data-title="{{ site.hero_secondary_button }}">
+      {% elif site.reel_youtube_id %}
+      <button type="button" class="btn btn-ghost" data-video="{{ site.reel_youtube_id }}" data-title="{{ site.hero_secondary_button }}">
+      {% else %}
+      <a href="#work" class="btn btn-ghost">
+      {% endif %}
+        <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        {{ site.hero_secondary_button }}
+      {% if site.reel_video or site.reel_youtube_id %}</button>{% else %}</a>{% endif %}
+    </div>
+
+    {% if stats %}
+    <dl class="stats hero-anim" style="--d:.8s">
+      {% for stat in stats %}
+      <div class="stat" data-count="{{ stat.value }}" data-suffix="{{ stat.suffix }}">
+        <dt class="label">{{ stat.label }}</dt>
+        <dd class="num">{{ stat.value }}{{ stat.suffix }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll to about section">
+    <span class="scroll-cue-line" aria-hidden="true"></span>
+    <span>SCROLL</span>
+  </a>
+</section>
+
+{% if site.marquee_list %}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in "12" %}
+    <div class="marquee-group">
+      {% for item in site.marquee_list %}<span class="marquee-item">{{ item }}</span><span class="marquee-sep">✦</span>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ============================== ABOUT ============================== -->
+<section class="section about" id="about">
+  <div class="glow-blob" style="--x:-12%;--y:-10%" aria-hidden="true"></div>
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="orbit-card">
+        <div class="orbit-card-inner">
+          <span class="grid-lines" aria-hidden="true"></span>
+          <span class="initials">{{ site.about_card_initials }}</span>
+        </div>
+      </div>
+      {% for chip in site.about_chips %}
+      <div class="float-chip chip-{{ forloop.counter }}"><span class="dot" aria-hidden="true"></span>{{ chip }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="about-text">
+      <div class="section-head reveal">
+        <div class="eyebrow">{{ site.about_eyebrow }}</div>
+        <h2 class="section-title">{{ site.about_title|accent }}</h2>
+      </div>
+      {% for paragraph in site.about_paragraphs %}
+      <p class="reveal">{{ paragraph }}</p>
+      {% endfor %}
+      {% if skills %}
+      <ul class="skills reveal">
+        {% for skill in skills %}<li class="skill-tag">{{ skill.name }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SERVICES ============================== -->
+<section class="section services" id="services">
+  <div class="glow-blob" style="--x:70%;--y:55%" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head section-head--split reveal">
+      <div>
+        <div class="eyebrow">{{ site.services_eyebrow }}</div>
+        <h2 class="section-title">{{ site.services_title|accent }}</h2>
+      </div>
+      {% if site.services_subtitle %}<p class="section-sub">{{ site.services_subtitle }}</p>{% endif %}
+    </div>
+
+    <div class="services-grid">
+      {% for service in services %}
+      <article class="service-card spotlight reveal" style="--i:{{ forloop.counter0 }}">
+        <span class="service-num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div class="service-icon">{% include "portfolio/partials/service_icon.html" with icon=service.icon %}</div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================== WORK ============================== -->
+<section class="section work" id="work">
+  <div class="glow-blob" style="--x:30%;--y:-15%" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <div class="eyebrow eyebrow--center">{{ site.work_eyebrow }}</div>
+      <h2 class="section-title">{{ site.work_title|accent }}</h2>
+      {% if site.work_subtitle %}<p class="section-sub">{{ site.work_subtitle }}</p>{% endif %}
+    </div>
+
+    {% if categories|length > 1 %}
+    <div class="work-filters reveal" role="tablist" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="*">{{ site.work_all_label }}</button>
+      {% for cat in categories %}
+      <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="{{ cat.slug }}">{{ cat.name }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if landscape_projects %}
+    <div class="work-grid work-grid--wide" data-group>
+      {% for p in landscape_projects %}{% include "portfolio/partials/work_card.html" %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if vertical_projects %}
+    <div class="work-grid work-grid--tall" data-group>
+      {% for p in vertical_projects %}{% include "portfolio/partials/work_card.html" %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if not landscape_projects and not vertical_projects %}
+    <p class="work-empty">New projects coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ============================== TESTIMONIALS ============================== -->
+{% if testimonials %}
+<section class="section testimonials" id="testimonials">
+  <div class="glow-blob" style="--x:40%;--y:60%" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <div class="eyebrow eyebrow--center">{{ site.testimonials_eyebrow }}</div>
+      <h2 class="section-title">{{ site.testimonials_title|accent }}</h2>
+    </div>
+
+    <div class="testi-grid">
+      {% for t in testimonials %}
+      <figure class="testi-card spotlight reveal" style="--i:{{ forloop.counter0 }}">
+        <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 5C6 6.6 3.8 9.6 3.8 13.6V19h6.4v-6.2H7.1c0-2.4 1.2-4.2 3.6-5.4L9.6 5zm10 0c-3.6 1.6-5.8 4.6-5.8 8.6V19h6.4v-6.2h-3.1c0-2.4 1.2-4.2 3.6-5.4L19.6 5z"/></svg>
+        <div class="stars" aria-label="{{ t.rating }} out of 5 stars">
+          {% for i in "12345" %}<svg viewBox="0 0 24 24" class="{% if forloop.counter > t.rating %}off{% endif %}" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>{% endfor %}
+        </div>
+        <blockquote class="quote">{{ t.quote }}</blockquote>
+        <figcaption class="testi-person">
+          <span class="testi-avatar" aria-hidden="true">{{ t.initials }}</span>
+          <span><span class="name">{{ t.name }}</span><span class="role">{{ t.role }}</span></span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============================== CONTACT ============================== -->
+<section class="section contact" id="contact">
+  <div class="glow-blob" style="--x:75%;--y:-10%" aria-hidden="true"></div>
+  <div class="container">
+    <div class="contact-panel reveal">
+      <div class="contact-side">
+        <div class="section-head">
+          <div class="eyebrow">{{ site.contact_eyebrow }}</div>
+          <h2 class="section-title">{{ site.contact_title|accent }}</h2>
+          {% if site.contact_subtitle %}<p class="section-sub">{{ site.contact_subtitle }}</p>{% endif %}
+        </div>
+
+        <div class="contact-list">
+          {% if site.email %}
+          <a class="contact-item" href="mailto:{{ site.email }}">
+            <span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span><span class="label">Email</span><span class="value">{{ site.email }}</span></span>
+          </a>
+          {% endif %}
+          {% if site.whatsapp %}
+          <a class="contact-item" href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener">
+            <span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.11 4.18 2 2 0 014.09 2h3a2 2 0 012 1.72c.13.94.36 1.87.68 2.75a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.33-1.33a2 2 0 012.11-.45c.88.32 1.81.55 2.75.68A2 2 0 0122 16.92z"/></svg></span>
+            <span><span class="label">WhatsApp</span><span class="value" dir="ltr">{{ site.whatsapp }}</span></span>
+          </a>
+          {% endif %}
+          {% if site.telegram %}
+          <a class="contact-item" href="https://t.me/{{ site.telegram }}" target="_blank" rel="noopener">
+            <span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-16.5 7.5a2.25 2.25 0 0 0 .126 4.148l4.24 1.413 1.626 5.2a1.5 1.5 0 0 0 2.418.636l2.87-2.87 4.966 3.68a2.25 2.25 0 0 0 3.513-1.428l3.3-15.4a2.25 2.25 0 0 0-2.537-2.694z"/></svg></span>
+            <span><span class="label">Telegram</span><span class="value">@{{ site.telegram }}</span></span>
+          </a>
+          {% endif %}
+          {% if site.instagram %}
+          <a class="contact-item" href="https://instagram.com/{{ site.instagram }}" target="_blank" rel="noopener">
+            <span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></span>
+            <span><span class="label">Instagram</span><span class="value">{{ site.instagram }}</span></span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" method="post" action="{% url 'portfolio:contact' %}" novalidate>
+        {% csrf_token %}
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fname">Name</label>
+            <input type="text" id="fname" name="name" placeholder="Your name" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="email" placeholder="you@email.com" maxlength="254" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="fsubject">Subject</label>
+          <input type="text" id="fsubject" name="subject" placeholder="Project inquiry" maxlength="150">
+        </div>
+        <div class="form-field">
+          <label for="fmessage">Message</label>
+          <textarea id="fmessage" name="message" placeholder="Tell me a bit about your project..." maxlength="5000" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">
+          <span class="btn-label">{{ site.form_button_text }}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="container footer-top">
+    <a href="#home" class="logo">
+      <span class="logo-icon">{{ site.logo_initials }}</span>
+      <span class="logo-text">{{ site.footer_name }}<span>{{ site.footer_surname }}</span></span>
+    </a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="socials">
+      {% if site.instagram %}<a class="social-btn" href="https://instagram.com/{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 3.5A1.5 1.5 0 1117 8.5 1.5 1.5 0 0117 5.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></a>{% endif %}
+      {% if site.telegram %}<a class="social-btn" href="https://t.me/{{ site.telegram }}" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg></a>{% endif %}
+      {% if site.whatsapp %}<a class="social-btn" href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.012 2c-5.508 0-9.989 4.481-9.989 9.989 0 1.764.46 3.483 1.332 5.003l-1.416 5.17 5.292-1.388c1.468.801 3.129 1.224 4.781 1.224 5.508 0 9.989-4.481 9.989-9.989s-4.481-9.989-9.989-9.989zm5.82 14.331c-.244.688-1.22 1.258-1.996 1.348-.528.061-1.215.111-3.535-.85-2.968-1.228-4.88-4.238-5.029-4.436-.148-.198-1.208-1.608-1.208-3.067 0-1.459.764-2.177 1.037-2.472.274-.295.597-.369.796-.369.199 0 .398.002.572.01.184.008.431-.07.674.513.244.582.831 2.029.903 2.177.072.148.12.321.023.513-.097.192-.148.312-.295.485-.148.173-.312.387-.446.52-.148.148-.302.309-.13.604.172.295.767 1.267 1.646 2.049 1.131 1.008 2.086 1.32 2.38 1.468.295.148.468.123.64-.074.172-.198.743-.865.941-1.162.198-.297.397-.247.67-.148.273.099 1.737.82 2.035.968.298.148.496.223.57.347.074.124.074.717-.17 1.405z"/></svg></a>{% endif %}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> {{ site.footer_name }} {{ site.footer_surname }}</span>
+    {% if site.footer_credit %}<span>{{ site.footer_credit }}</span>{% endif %}
+    <a href="#home" class="back-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- ============================== VIDEO MODAL ============================== -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="video-modal-backdrop" data-close></div>
+  <div class="video-modal-frame" id="videoFrame"></div>
+  <button type="button" class="video-modal-close" data-close aria-label="Close video">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<script src="{% static 'portfolio/js/site.js' %}" defer></script>
+</body>
+</html>

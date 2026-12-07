@@ -1,0 +1,36 @@
+{% with kind=p.media_kind %}
+<article class="work-card{% if p.is_vertical %} work-card--tall{% endif %}" data-category="{{ p.category.slug|default:'' }}">
+  {% if kind == "video" %}
+  <button type="button" class="work-link" data-video-src="{{ p.video_url }}" data-vertical="{{ p.is_vertical|yesno:'1,0' }}" data-title="{{ p.title }}" aria-label="Play {{ p.title }}">
+  {% elif kind == "youtube" %}
+  <button type="button" class="work-link" data-video="{{ p.youtube_id }}" data-vertical="{{ p.is_vertical|yesno:'1,0' }}" data-title="{{ p.title }}" aria-label="Play {{ p.title }}">
+  {% elif kind == "image" %}
+  <button type="button" class="work-link" data-image="{{ p.thumbnail_url }}" data-title="{{ p.title }}" aria-label="View {{ p.title }}">
+  {% elif kind == "link" %}
+  <a class="work-link" href="{{ p.external_url }}" target="_blank" rel="noopener">
+  {% else %}
+  <div class="work-link">
+  {% endif %}
+    <span class="work-thumb">
+      {% if p.thumbnail_url %}
+      <img loading="lazy" decoding="async" src="{{ p.thumbnail_url }}" alt="">
+      {% elif kind == "video" %}
+      <video class="hover-preview" src="{{ p.video_url }}#t=0.1" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+      {% endif %}
+    </span>
+    {% if kind == "video" or kind == "youtube" %}
+    <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    {% elif kind == "image" %}
+    <span class="play-btn play-btn--zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+    {% endif %}
+    <span class="work-overlay">
+      {% if p.category %}<span class="work-tag">{{ p.category.name }}</span>{% endif %}
+      <span class="work-title">
+        <span>{{ p.title }}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </span>
+      {% if p.description and not p.is_vertical %}<span class="work-desc">{{ p.description|truncatechars:110 }}</span>{% endif %}
+    </span>
+  {% if kind == "link" %}</a>{% elif kind == "none" %}</div>{% else %}</button>{% endif %}
+</article>
+{% endwith %}
